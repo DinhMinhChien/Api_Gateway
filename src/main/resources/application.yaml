@@ -4,22 +4,35 @@ server:
 spring:
   application:
     name: api-gateway
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 0
   cloud:
     gateway:
       server:
         webflux:
           routes:
+            # --- user-service ---
             - id: user-service
               uri: lb://user-service
               predicates:
-                - Path=/v1/auth/** ,/v1/users/**
-
+                - Path=/v1/auth/**,/v1/users/**,/v1/public/provinces/**,/v1/public/wards/**
+            - id: shop-service
+              uri: lb://shop-service
+              predicates:
+                - Path=/v1/shops/**
+            - id: catalog-service
+              uri: lb://catalog-service
+              predicates:
+                - Path=/v1/categories/**,/v1/public/categories/**,/v1/products/**,/v1/public/products/**
   security:
     oauth2:
       resourceserver:
         jwt:
-          issuer-uri: http://localhost:9999/realms/Web-Authentication
-          jwk-set-uri: http://localhost:9999/realms/Web-Authentication/protocol/openid-connect/certs
+          issuer-uri: http://localhost:9999/realms/ZENDA-AUTHENTICATION
+          jwk-set-uri: http://localhost:9999/realms/ZENDA-AUTHENTICATION/protocol/openid-connect/certs
 eureka:
   client:
     service-url:

@@ -34,7 +34,7 @@ public class DelegatingSecurityFilter implements GlobalFilter, Ordered {
                         username = jwtAuth.getToken().getSubject();
                     }
                     // 2. Lấy UUID để đổi mật khẩu hoặc thao tác với Keycloak Admin
-                    String userUuid = jwtAuth.getToken().getClaimAsString("sub");
+                    String keycloakUserId = jwtAuth.getToken().getClaimAsString("sub");
 
                     // 3. Lấy ra chuỗi các Role (Đã được xử lý ở class SecurityConfig của bạn)
                     String roles = jwtAuth.getAuthorities().stream()
@@ -44,7 +44,7 @@ public class DelegatingSecurityFilter implements GlobalFilter, Ordered {
                     // 4. Tiến hành clone request cũ, chèn thêm 3 header mới
                     ServerHttpRequest modifiedRequest = exchange.getRequest().mutate()
                             .header("X-User-Name", username)
-                            .header("X-User-Id", userUuid)
+                            .header("X-Keycloak-User-Id", keycloakUserId)
                             .header("X-User-Roles", roles)
                             .build();
 
