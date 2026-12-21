@@ -22,11 +22,19 @@ spring:
             - id: shop-service
               uri: lb://shop-service
               predicates:
-                - Path=/v1/shops/**
+                - Path=/v1/shops/**,/v1/public/shops/*
             - id: catalog-service
               uri: lb://catalog-service
               predicates:
-                - Path=/v1/categories/**,/v1/public/categories/**,/v1/products/**,/v1/public/products/**
+                - Path=/v1/categories/**,/v1/public/categories/**,/v1/products/**,/v1/public/products/**,/v1/public/shops/**
+            - id: inventory-service
+              uri: lb://inventory-service
+              predicates:
+                - Path=/v1/seller/inventory/**
+            - id: order-service
+              uri: lb://order-service
+              predicates:
+                - Path=/v1/cart/**,/v1/orders/**,/v1/promotions/**
   security:
     oauth2:
       resourceserver:
