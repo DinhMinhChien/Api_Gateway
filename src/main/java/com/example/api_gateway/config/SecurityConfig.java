@@ -23,7 +23,7 @@ public class SecurityConfig {
                 .authorizeExchange(exchanges -> exchanges
 
                         // ===== 0. API nội bộ: chặn tuyệt đối =====
-                        .pathMatchers("/internal/**").denyAll()
+                        .pathMatchers("/v1/internal/**").denyAll()
 
                         // ===== 1. Preflight CORS không có token =====
                         .pathMatchers(HttpMethod.OPTIONS).permitAll()
